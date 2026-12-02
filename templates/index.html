@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPMS - Book Publishing Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1">Book Publishing Management System (BPMS)</span>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- 1. Manuscript Submission Form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">1. Submit New Manuscript (Author Portal)</div>
+        <div class="card-body">
+            <form action="/submit" method="POST" class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" name="title" class="form-control" placeholder="Book Title" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="author" class="form-control" placeholder="Author Name" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="genre" class="form-control" placeholder="Genre (e.g., Fiction, Tech)" required>
+                </div>
+                <div class="col-md-2">
+                    <input type="text" name="version" class="form-control" value="v1.0" placeholder="Version">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Submit Manuscript</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white fw-bold">2. Editorial, Production (ISBN) & Royalty Management</div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered align-middle bg-white">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Book Details</th>
+                        <th>Status & Editorial Review</th>
+                        <th>Production & ISBN</th>
+                        <th>Sales & Royalty (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in manuscripts %}
+                    <tr>
+                        <td>#{{ m.id }}</td>
+                        <td>
+                            <strong>{{ m.title }}</strong> ({{ m.version }})<br>
+                            <small class="text-muted">Author: {{ m.author }} | Genre: {{ m.genre }}</small><br>
+                            <span class="badge bg-info text-dark mt-1">{{ m.status }}</span>
+                        </td>
+
+                        <!-- 2. Editorial Review -->
+                        <td>
+                            <form action="/review/{{ m.id }}" method="POST" class="d-flex flex-column gap-1">
+                                <select name="status" class="form-select form-select-sm">
+                                    <option {% if m.status=='Submitted' %}selected{% endif %}>Submitted</option>
+                                    <option {% if m.status=='Under Review' %}selected{% endif %}>Under Review</option>
+                                    <option {% if m.status=='Revision Required' %}selected{% endif %}>Revision Required</option>
+                                    <option {% if m.status=='Approved' %}selected{% endif %}>Approved</option>
+                                    <option {% if m.status=='Rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <input type="text" name="editor_notes" class="form-control form-control-sm" value="{{ m.editor_notes }}" placeholder="Editor feedback">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Update Review</button>
+                            </form>
+                        </td>
+
+                        <!-- 3. ISBN Assignment -->
+                        <td>
+                            {% if m.status in ['Approved', 'Published'] %}
+                            <form action="/isbn/{{ m.id }}" method="POST" class="d-flex flex-column gap-1">
+                                <input type="text" name="isbn" class="form-control form-control-sm" value="{{ m.isbn or '' }}" placeholder="13-digit ISBN" required>
+                                <select name="edition" class="form-select form-select-sm">
+                                    <option {% if m.edition=='Paperback' %}selected{% endif %}>Paperback</option>
+                                    <option {% if m.edition=='Hardcover' %}selected{% endif %}>Hardcover</option>
+                                    <option {% if m.edition=='E-book' %}selected{% endif %}>E-book</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-success">Assign ISBN</button>
+                            </form>
+                            {% else %}
+                            <small class="text-muted">Approve manuscript first to assign ISBN.</small>
+                            {% endif %}
+                        </td>
+
+                        <!-- 4. Sales & Royalty -->
+                        <td>
+                            {% if m.status == 'Published' %}
+                            <form action="/royalty/{{ m.id }}" method="POST" class="d-flex flex-column gap-1">
+                                <input type="number" name="units_sold" class="form-control form-control-sm" value="{{ m.units_sold }}" placeholder="Units Sold" required>
+                                <input type="number" step="0.01" name="book_price" class="form-control form-control-sm" value="{{ m.book_price }}" placeholder="Price (₹)" required>
+                                <input type="number" step="0.1" name="royalty_rate" class="form-control form-control-sm" value="{{ m.royalty_rate }}" placeholder="Royalty %" required>
+                                <button type="submit" class="btn btn-sm btn-outline-dark">Calculate</button>
+                            </form>
+                            <div class="mt-1 fw-bold text-success">Payout: ₹{{ m.royalty_earned }}</div>
+                            {% else %}
+                            <small class="text-muted">Publish book first to track royalties.</small>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" class="text-center text-muted">No manuscripts submitted yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
