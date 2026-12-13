@@ -68,7 +68,12 @@
                 <tbody>
                     {% for m in manuscripts[:5] %}
                     <tr>
-                        <td class="fw-semibold">{{ m.title }}</td>
+                        <td class="fw-semibold">
+    <div class="d-flex align-items-center gap-2">
+        <img src="https://placehold.co/40x58/4f46e5/ffffff?text=Book" data-title="{{ m.title }}" class="book-cover rounded shadow-sm" style="width:40px; height:58px; object-fit:cover;">
+        <span>{{ m.title }}</span>
+    </div>
+                        </td>
                         <td>{{ m.author }}</td>
                         <td><span class="badge bg-light text-dark border">{{ m.genre }}</span></td>
                         <td><span class="badge bg-primary rounded-pill">{{ m.status }}</span></td>
