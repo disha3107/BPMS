@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 88vh;">
+    <div class="col-md-5 animate__animated animate__zoomIn">
+        <div class="glass-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow"
+                     style="width:70px;height:70px;background:linear-gradient(135deg,#4f46e5,#ec4899);color:white;font-size:2rem;">
+                    <i class="bi bi-book-half"></i>
+                </div>
+                <h3 class="fw-bold text-dark mb-1">
+                    {% if mode == 'login' %}Welcome Back!{% else %}Create Account{% endif %}
+                </h3>
+                <p class="text-muted small">Book Publishing Management System</p>
+            </div>
+
+            {% if mode == 'login' %}
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Email Address</label>
+                    <input type="email" name="email" class="form-control rounded-3" placeholder="you@example.com" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Password</label>
+                    <input type="password" name="password" class="form-control rounded-3" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-glow w-100 py-2 fs-6">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login to BPMS
+                </button>
+            </form>
+            <div class="text-center mt-4 small">
+                New here? <a href="{{ url_for('register') }}" class="fw-bold text-primary text-decoration-none">Create an Account</a>
+            </div>
+            {% else %}
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Full Name</label>
+                    <input type="text" name="name" class="form-control rounded-3" placeholder="e.g., Disha Chakraborty" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Email Address</label>
+                    <input type="email" name="email" class="form-control rounded-3" placeholder="you@example.com" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Role</label>
+                    <select name="role" class="form-select rounded-3">
+                        <option value="Author">Author</option>
+                        <option value="Editor">Editor</option>
+                        <option value="Publisher">Publisher / Admin</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Password</label>
+                    <input type="password" name="password" class="form-control rounded-3" placeholder="Create strong password" required>
+                </div>
+                <button type="submit" class="btn btn-glow w-100 py-2 fs-6">
+                    <i class="bi bi-person-plus-fill me-2"></i>Create Account
+                </button>
+            </form>
+            <div class="text-center mt-4 small">
+                Already have an account? <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none">Login here</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
