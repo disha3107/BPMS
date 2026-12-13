@@ -25,6 +25,8 @@
                 <tr>
                     <td class="fw-bold text-primary">#{{ m.id }}</td>
                     <td>
+<img src="https://placehold.co/45x65/4f46e5/ffffff?text=Book" data-title="{{ m.title }}" class="book-cover rounded shadow-sm float-start me-2" style="width:45px; height:65px; object-fit:cover;">
+
                         <div class="fw-bold">{{ m.title }} <span class="badge bg-light text-dark border">{{ m.version }}</span></div>
                         <small class="text-muted">{{ m.author }} | {{ m.genre }}</small><br>
                         <span class="badge bg-primary rounded-pill mt-1">{{ m.status }}</span>
