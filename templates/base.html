@@ -116,5 +116,23 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll('.book-cover').forEach(img => {
+        const title = img.getAttribute('data-title');
+        if (!title) return;
+        fetch(`https://www.googleapis.com/books/v1/volumes?q=intitle:${encodeURIComponent(title)}&maxResults=1`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.items && data.items[0].volumeInfo.imageLinks) {
+                    let thumb = data.items[0].volumeInfo.imageLinks.thumbnail;
+                    img.src = thumb.replace('http://', 'https://');
+                }
+            })
+            .catch(err => console.log('Cover not found'));
+    });
+});
+</script>
+
 </body>
 </html>
