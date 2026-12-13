@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPMS - Book Publishing Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4ecf7 100%);
+            min-height: 100vh;
+        }
+        .hero-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+            color: white;
+            padding: 2.2rem 0 3.5rem 0;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+        }
+        .stat-card {
+            border: none;
+            border-radius: 18px;
+            color: white;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        .bg-grad-1 { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .bg-grad-2 { background: linear-gradient(135deg, #10b981, #047857); }
+        .bg-grad-3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .bg-grad-4 { background: linear-gradient(135deg, #ec4899, #be185d); }
+
+        .main-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+        .card-header-custom {
+            background: linear-gradient(90deg, #1e293b, #334155);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+        }
+        .card-header-submit {
+            background: linear-gradient(90deg, #4f46e5, #6366f1);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #4338ca, #6d28d9);
+            color: white;
+            transform: scale(1.02);
+        }
+        .table thead th {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+        }
+        .stat-icon {
+            font-size: 2.2rem;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero Header -->
+<div class="hero-header mb-4">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-book-half me-2"></i>Book Publishing Management System</h2>
+            <p class="mb-0 opacity-75">Centralized Manuscript, Editorial, ISBN & Royalty Portal</p>
+        </div>
+        <span class="badge bg-white text-dark px-3 py-2 rounded-pill shadow-sm mt-2 mt-md-0">
+            <i class="bi bi-check-circle-fill text-success me-1"></i> Live Prototype
+        </span>
+    </div>
+</div>
+
+<div class="container pb-5" style="margin-top: -45px;">
+
+    <!-- Live Summary Stat Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="card stat-card bg-grad-1 p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="opacity-75">Total Manuscripts</small>
+                        <h3 class="fw-bold mb-0">{{ manuscripts|length }}</h3>
+                    </div>
+                    <i class="bi bi-journal-text stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card stat-card bg-grad-2 p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="opacity-75">Published Books</small>
+                        <h3 class="fw-bold mb-0">{{ manuscripts|selectattr('status', 'equalto', 'Published')|list|length }}</h3>
+                    </div>
+                    <i class="bi bi-patch-check-fill stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card stat-card bg-grad-3 p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="opacity-75">In Review / Pending</small>
+                        <h3 class="fw-bold mb-0">{{ manuscripts|rejectattr('status', 'equalto', 'Published')|rejectattr('status', 'equalto', 'Rejected')|list|length }}</h3>
+                    </div>
+                    <i class="bi bi-hourglass-split stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card stat-card bg-grad-4 p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="opacity-75">Total Royalties</small>
+                        <h3 class="fw-bold mb-0">₹{{ "%.0f"|format(manuscripts|sum(attribute='royalty_earned')) }}</h3>
+                    </div>
+                    <i class="bi bi-currency-rupee stat-icon"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show rounded-4 shadow-sm">
+                    <i class="bi bi-info-circle-fill me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- 1. Manuscript Submission Form -->
+    <div class="card main-card mb-4">
+        <div class="card-header-submit">
+            <i class="bi bi-cloud-upload-fill me-2"></i>1. Submit New Manuscript (Author Portal)
+        </div>
+        <div class="card-body p-4 bg-white">
+            <form action="/submit" method="POST" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-muted">Book Title</label>
+                    <input type="text" name="title" class="form-control" placeholder="e.g., The Silent Horizon" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold text-muted">Author Name</label>
+                    <input type="text" name="author" class="form-control" placeholder="e.g., Disha Chakraborty" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold text-muted">Genre</label>
+                    <input type="text" name="genre" class="form-control" placeholder="Fiction, Sci-Fi, Tech..." required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold text-muted">Version</label>
+                    <input type="text" name="version" class="form-control" value="v1.0">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-gradient px-4 py-2 rounded-3">
+                        <i class="bi bi-send-fill me-2"></i>Submit Manuscript
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Editorial, Production & Royalty Table -->
+    <div class="card main-card">
+        <div class="card-header-custom">
+            <i class="bi bi-kanban-fill me-2"></i>2. Editorial Workflow, ISBN Production & Royalty Tracker
+        </div>
+        <div class="card-body p-0 table-responsive bg-white">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-3">ID</th>
+                        <th>Book Details</th>
+                        <th>Editorial Review</th>
+                        <th>Production & ISBN</th>
+                        <th class="pe-3">Sales & Royalty (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in manuscripts %}
+                    <tr>
+                        <td class="ps-3 fw-bold text-primary">#{{ m.id }}</td>
+                        <td>
+                            <div class="fw-bold text-dark fs-6">{{ m.title }} <span class="badge bg-light text-secondary border">{{ m.version }}</span></div>
+                            <small class="text-muted"><i class="bi bi-person-fill me-1"></i>{{ m.author }}  |  <i class="bi bi-tag-fill me-1"></i>{{ m.genre }}</small><br>
+                            {% if m.status == 'Published' %}
+                                <span class="badge bg-success mt-2 px-3 py-1 rounded-pill"><i class="bi bi-check-circle me-1"></i>{{ m.status }}</span>
+                            {% elif m.status == 'Approved' %}
+                                <span class="badge bg-info text-dark mt-2 px-3 py-1 rounded-pill"><i class="bi bi-hand-thumbs-up me-1"></i>{{ m.status }}</span>
+                            {% elif m.status == 'Rejected' %}
+                                <span class="badge bg-danger mt-2 px-3 py-1 rounded-pill"><i class="bi bi-x-circle me-1"></i>{{ m.status }}</span>
+                            {% elif m.status == 'Revision Required' %}
+                                <span class="badge bg-warning text-dark mt-2 px-3 py-1 rounded-pill"><i class="bi bi-exclamation-triangle me-1"></i>{{ m.status }}</span>
+                            {% else %}
+                                <span class="badge bg-primary mt-2 px-3 py-1 rounded-pill"><i class="bi bi-clock me-1"></i>{{ m.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Editorial Review -->
+                        <td>
+                            <form action="/review/{{ m.id }}" method="POST" class="d-flex flex-column gap-2">
+                                <select name="status" class="form-select form-select-sm">
+                                    <option {% if m.status=='Submitted' %}selected{% endif %}>Submitted</option>
+                                    <option {% if m.status=='Under Review' %}selected{% endif %}>Under Review</option>
+                                    <option {% if m.status=='Revision Required' %}selected{% endif %}>Revision Required</option>
+                                    <option {% if m.status=='Approved' %}selected{% endif %}>Approved</option>
+                                    <option {% if m.status=='Rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <input type="text" name="editor_notes" class="form-control form-control-sm" value="{{ m.editor_notes }}" placeholder="Editor notes...">
+                                <button type="submit" class="btn btn-sm btn-outline-primary rounded-3">
+                                    <i class="bi bi-pencil-square me-1"></i>Update Review
+                                </button>
+                            </form>
+                        </td>
+
+                        <!-- ISBN Assignment -->
+                        <td>
+                            {% if m.status in ['Approved', 'Published'] %}
+                            <form action="/isbn/{{ m.id }}" method="POST" class="d-flex flex-column gap-2">
+                                <input type="text" name="isbn" class="form-control form-control-sm" value="{{ m.isbn or '' }}" placeholder="13-digit ISBN" required>
+                                <select name="edition" class="form-select form-select-sm">
+                                    <option {% if m.edition=='Paperback' %}selected{% endif %}>Paperback</option>
+                                    <option {% if m.edition=='Hardcover' %}selected{% endif %}>Hardcover</option>
+                                    <option {% if m.edition=='E-book' %}selected{% endif %}>E-book</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-success rounded-3">
+                                    <i class="bi bi-upc-scan me-1"></i>Assign ISBN
+                                </button>
+                            </form>
+                            {% else %}
+                            <div class="text-muted small bg-light p-2 rounded-3 text-center">
+                                <i class="bi bi-lock-fill d-block mb-1"></i>Approve first to unlock ISBN
+                            </div>
+                            {% endif %}
+                        </td>
+
+                        <!-- Sales & Royalty -->
+                        <td class="pe-3">
+                            {% if m.status == 'Published' %}
+                            <form action="/royalty/{{ m.id }}" method="POST" class="d-flex flex-column gap-1">
+                                <input type="number" name="units_sold" class="form-control form-control-sm" value="{{ m.units_sold }}" placeholder="Units Sold" required>
+                                <input type="number" step="0.01" name="book_price" class="form-control form-control-sm" value="{{ m.book_price }}" placeholder="Price (₹)" required>
+                                <input type="number" step="0.1" name="royalty_rate" class="form-control form-control-sm" value="{{ m.royalty_rate }}" placeholder="Royalty %" required>
+                                <button type="submit" class="btn btn-sm btn-dark rounded-3 mt-1">
+                                    <i class="bi bi-calculator me-1"></i>Calculate
+                                </button>
+                            </form>
+                            <div class="mt-2 p-1 bg-success bg-opacity-10 text-success fw-bold text-center rounded-3 small">
+                                Payout: ₹{{ m.royalty_earned }}
+                            </div>
+                            {% else %}
+                            <div class="text-muted small bg-light p-2 rounded-3 text-center">
+                                <i class="bi bi-graph-up d-block mb-1"></i>Publish book to track royalties
+                            </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2 opacity-50"></i>
+                            No manuscripts submitted yet. Add your first book above!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
