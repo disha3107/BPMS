@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card p-4 animate__animated animate__fadeIn">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h4 class="fw-bold mb-0"><i class="bi bi-kanban-fill text-primary me-2"></i>Editorial, ISBN & Royalty Workflow</h4>
+            <small class="text-muted">Review manuscripts, assign 13-digit ISBNs, and calculate author payouts</small>
+        </div>
+        <a href="{{ url_for('submit_manuscript') }}" class="btn btn-glow px-4">+ Add Manuscript</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Book Details</th>
+                    <th>Editorial Review</th>
+                    <th>Production & ISBN</th>
+                    <th>Sales & Royalty (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in manuscripts %}
+                <tr>
+                    <td class="fw-bold text-primary">#{{ m.id }}</td>
+                    <td>
+                        <div class="fw-bold">{{ m.title }} <span class="badge bg-light text-dark border">{{ m.version }}</span></div>
+                        <small class="text-muted">{{ m.author }} | {{ m.genre }}</small><br>
+                        <span class="badge bg-primary rounded-pill mt-1">{{ m.status }}</span>
+                    </td>
+                    <td>
+                        <form action="/review/{{ m.id }}" method="POST" class="d-flex flex-column gap-1">
+                            <select name="status" class="form-select form-select-sm">
+                                {% for s in ['Submitted','Under Review','Revision Required','Approved','Rejected'] %}
+                                <option {% if m.status==s %}selected{% endif %}>{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="text" name="editor_notes" class="form-control form-control-sm" value="{{ m.editor_notes }}" placeholder="Notes...">
+                            <button class="btn btn-sm btn-outline-primary">Update</button>
+                        </form>
+                    </td>
+                    <td>
+                        {% if m.status in ['Approved', 'Published'] %}
+                        <form action="/isbn/{{ m.id }}" method="POST" class="d-flex flex-column gap-1">
+                            <input type="text" name="isbn" class="form-control form-control-sm" value="{{ m.isbn or '' }}" placeholder="13-digit ISBN" required>
+                            <select name="edition" class="form-select form-select-sm">
+                                {% for ed in ['Paperback','Hardcover','E-book'] %}
+                                <option {% if m.edition==ed %}selected{% endif %}>{{ ed }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn btn-sm btn-success">Assign ISBN</button>
+                        </form>
+                        {% else %}
+                        <small class="text-muted"><i class="bi bi-lock-fill me-1"></i>Approve first</small>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if m.status == 'Published' %}
+                        <form action="/royalty/{{ m.id }}" method="POST" class="d-flex flex-column gap-1">
+                            <input type="number" name="units_sold" class="form-control form-control-sm" value="{{ m.units_sold }}" placeholder="Units" required>
+                            <input type="number" step="0.01" name="book_price" class="form-control form-control-sm" value="{{ m.book_price }}" placeholder="Price ₹" required>
+                            <input type="number" step="0.1" name="royalty_rate" class="form-control form-control-sm" value="{{ m.royalty_rate }}" placeholder="Rate %" required>
+                            <button class="btn btn-sm btn-dark">Calculate</button>
+                        </form>
+                        <div class="mt-1 fw-bold text-success small">Payout: ₹{{ m.royalty_earned }}</div>
+                        {% else %}
+                        <small class="text-muted"><i class="bi bi-graph-up me-1"></i>Publish first</small>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center py-5 text-muted">No manuscripts found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
