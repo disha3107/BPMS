@@ -110,7 +110,7 @@ def calculate_royalty(id):
     conn.close()
     flash(f'Royalty calculated: ₹{royalty_earned}', 'success')
     return redirect(url_for('index'))
-
+init_db()
 if __name__ == '__main__':
-    init_db()
+    
     app.run(debug=True)
