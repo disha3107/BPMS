@@ -121,12 +121,11 @@ document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('.book-cover').forEach(img => {
         const title = img.getAttribute('data-title');
         if (!title) return;
-        fetch(`https://www.googleapis.com/books/v1/volumes?q=intitle:${encodeURIComponent(title)}&maxResults=1`)
+        fetch(`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&limit=1`)
             .then(res => res.json())
             .then(data => {
-                if (data.items && data.items[0].volumeInfo.imageLinks) {
-                    let thumb = data.items[0].volumeInfo.imageLinks.thumbnail;
-                    img.src = thumb.replace('http://', 'https://');
+                if (data.docs && data.docs[0] && data.docs[0].cover_i) {
+                    img.src = `https://covers.openlibrary.org/b/id/${data.docs[0].cover_i}-M.jpg`;
                 }
             })
             .catch(err => console.log('Cover not found'));
