@@ -1,12 +1,12 @@
-# 📚 Book Publishing Management System
+#  Book Publishing Management System
 
-## 📖 Project Overview
+##  Project Overview
 
 The **Book Publishing Management System** is a software-based application designed to simplify and manage the book publishing process. It helps authors, publishers, and administrators manage book details, author information, publishing records, and book-related activities efficiently.
 
 The main goal of this project is to reduce manual work, improve data management, and make the publishing process faster and more organized.
 
-## 🎯 Objectives
+##  Objectives
 
 - To manage book details and information.
 - To maintain author records.
@@ -15,7 +15,7 @@ The main goal of this project is to reduce manual work, improve data management,
 - To provide an organized and user-friendly system.
 - To reduce paperwork and manual errors.
 
-## ✨ Features
+##  Features
 
 - **Admin Login:** Secure administrator access.
 - **Book Management:** Add, update, delete, and view book details.
@@ -24,7 +24,7 @@ The main goal of this project is to reduce manual work, improve data management,
 - **Search Functionality:** Search books by title or author.
 - **Record Management:** Maintain organized book information.
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 - Frontend: [HTML, CSS, JavaScript]
 - Backend: [Java / Python / PHP]
@@ -33,7 +33,7 @@ The main goal of this project is to reduce manual work, improve data management,
 
 *Update the technologies according to your actual project.*
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 Book-Publishing-Management-System/
@@ -46,7 +46,7 @@ Book-Publishing-Management-System/
 └── LICENSE
 ```
 
-## ⚙️ Installation and Setup
+##  Installation and Setup
 
 1. Clone the repository:
 
@@ -62,7 +62,7 @@ git clone https://github.com/your-username/Book-Publishing-Management-System.git
 
 5. Run the application using the appropriate development environment.
 
-## 🚀 Future Enhancements
+##  Future Enhancements
 
 - Online book ordering system.
 - Payment gateway integration.
@@ -71,7 +71,7 @@ git clone https://github.com/your-username/Book-Publishing-Management-System.git
 - Online publishing status tracking.
 - Improved user interface.
 
-## 👩‍💻 Project Information
+##  Project Information
 
 **Project Name:** Book Publishing Management System
 
@@ -81,7 +81,7 @@ git clone https://github.com/your-username/Book-Publishing-Management-System.git
 
 **Semester:** 5th Semester
 
-## 👤 Author
+##  Author
 
 **Name:** Disha Chakraborty
 
