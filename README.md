@@ -89,6 +89,3 @@ git clone https://github.com/your-username/Book-Publishing-Management-System.git
 
 ---
 
-⭐ If you find this project useful, don't forget to give it a star!
-
-**Thank You!**
