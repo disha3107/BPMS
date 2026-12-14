@@ -166,7 +166,16 @@ def calculate_royalty(id):
     conn.close()
     flash(f'Royalty calculated: ₹{royalty_earned}', 'success')
     return redirect(url_for('manage'))
-
+@app.route('/delete/<int:id>', methods=['POST'])
+def delete_manuscript(id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    conn = get_db()
+    conn.execute('DELETE FROM manuscripts WHERE id = ?', (id,))
+    conn.commit()
+    conn.close()
+    flash('Book deleted successfully!', 'danger')
+    return redirect(request.referrer or url_for('manage'))
 init_db()
 
 if __name__ == '__main__':
