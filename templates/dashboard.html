@@ -63,7 +63,7 @@
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
-                    <tr><th>Book Title</th><th>Author</th><th>Genre</th><th>Status</th><th>Royalty</th></tr>
+                    <tr><th>Book Title</th><th>Author</th><th>Genre</th><th>Status</th><th>Royalty</th><th>Action</th></tr>
                 </thead>
                 <tbody>
                     {% for m in manuscripts[:5] %}
@@ -78,9 +78,17 @@
                         <td><span class="badge bg-light text-dark border">{{ m.genre }}</span></td>
                         <td><span class="badge bg-primary rounded-pill">{{ m.status }}</span></td>
                         <td class="fw-bold text-success">₹{{ m.royalty_earned }}</td>
+<td>
+    <form action="/delete/{{ m.id }}" method="POST" onsubmit="return confirm('Delete this book?');">
+        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-0">
+            <i class="bi bi-trash-fill"></i>
+        </button>
+    </form>
+</td>
+
                     </tr>
                     {% else %}
-                    <tr><td colspan="5" class="text-center text-muted py-4">No books yet. Click "Submit New Book" to start!</td></tr>
+                    <tr><td colspan="6" class="text-center text-muted py-4">No books yet. Click "Submit New Book" to start!</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
